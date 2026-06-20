@@ -1,0 +1,44 @@
+table SalesExecutives
+	lineageTag: 085d6b41-49e4-465b-843b-cb0a369cc0bf
+
+	column ExecutiveID
+		dataType: int64
+		formatString: 0
+		lineageTag: 08dd0ab6-1de8-4d12-9e3f-1518b077e99f
+		summarizeBy: none
+		sourceColumn: ExecutiveID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExecutiveName
+		dataType: string
+		lineageTag: 59d91332-d7f7-47c0-839c-4c1c1e8a82e8
+		summarizeBy: none
+		sourceColumn: ExecutiveName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TeamID
+		dataType: int64
+		formatString: 0
+		lineageTag: 08c387c5-0f54-45fb-89f9-d02b15c3a2ec
+		summarizeBy: none
+		sourceColumn: TeamID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesExecutives = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sweet\OneDrive\Desktop\Sales Project\Raw Data\PowerBI_Sales_Practice_Data.xlsx"), null, true),
+				    SalesExecutives_Sheet = Source{[Item="SalesExecutives",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(SalesExecutives_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ExecutiveID", Int64.Type}, {"ExecutiveName", type text}, {"TeamID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

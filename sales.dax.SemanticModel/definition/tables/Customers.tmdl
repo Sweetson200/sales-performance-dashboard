@@ -1,0 +1,52 @@
+table Customers
+	lineageTag: 4aa37554-f6ca-4f61-9ab5-5d557c8e2d81
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 621bfb22-ceb3-4869-af85-38dc923cc9ac
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: d43bc48a-1686-4fd8-a113-d4ef423a952d
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: c30ce877-8814-4634-b802-02c9b5d5c3a6
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column SegmentID
+		dataType: int64
+		formatString: 0
+		lineageTag: 80047333-f724-4bcd-a59d-e1859ad10189
+		summarizeBy: none
+		sourceColumn: SegmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sweet\OneDrive\Desktop\Sales Project\Raw Data\PowerBI_Sales_Practice_Data.xlsx"), null, true),
+				    Customers_Sheet = Source{[Item="Customers",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Customers_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", Int64.Type}, {"CustomerName", type text}, {"Region", type text}, {"SegmentID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

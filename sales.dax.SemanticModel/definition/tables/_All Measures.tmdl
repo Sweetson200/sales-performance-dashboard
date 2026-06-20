@@ -1,0 +1,103 @@
+table '_All Measures'
+	lineageTag: 03683dd6-3f04-4abe-84cb-6d667562cd11
+
+	measure 'Total Sales' = SUM(SalesData[SalesAmount])
+		formatString: 0
+		lineageTag: 4d1fd1fc-b34b-40cc-afff-8d9807c99852
+
+	measure 'Total Orders' = COUNT(SalesData[OrderID])
+		formatString: 0
+		lineageTag: 768fab7b-4f9f-46a0-b1a0-536dfac299b6
+
+	measure 'Total Quantity Sold' = SUM(SalesData[Quantity])
+		formatString: 0
+		lineageTag: 8ce43dc0-e628-4cd5-b9eb-9c4a0e4ba235
+
+	measure 'Averge Order value' = ```
+			
+			VAR _sales = [Total Sales]
+			VAR _orders = [Total Orders]                                                                                                       
+			RETURN                                                                                                                                        
+			DIVIDE(_sales,_orders)
+			```
+		lineageTag: 57376f78-4d36-4303-9d71-4b023a4d3f20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Profit = SUMX(SalesData,SalesData[SalesAmount] - (SalesData[CostPrice]*SalesData[Quantity]))
+		formatString: 0
+		lineageTag: 33d2d172-4483-451e-9331-2888378c2b55
+
+	measure 'Profit Mergin %' =
+			
+			VAR _sales =[Total Sales]
+			VAR _profit = SUM(SalesData[Profit])
+			RETURN
+			DIVIDE(_sales,_profit)
+		lineageTag: 4b153815-f945-4a34-b947-1fab02d7e22f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Growth %' =
+			
+			VAR _salespreviousperiod =
+			    CALCULATE(
+			        [Total Sales],
+			        PREVIOUSMONTH('Calendar'[Date])
+			    )
+			
+			VAR _salescurrentperiod =
+			    [Total Sales]
+			
+			RETURN
+			IF(
+			    _salespreviousperiod = 0,
+			    BLANK(),
+			    DIVIDE(
+			        _salescurrentperiod - _salespreviousperiod,
+			        _salespreviousperiod
+			    )
+			)
+		lineageTag: a0b556ab-8ec5-448b-9a72-08f1f2e7d4c3
+
+	measure 'Total Customers' = ```
+			
+			 DISTINCTCOUNT(Customers[CustomerID])
+			```
+		formatString: 0
+		lineageTag: d7475c55-bc16-4b9b-ac5e-e3f98151c2ae
+
+	measure 'Repeat Customer' =
+			
+			CALCULATE(DISTINCTCOUNT(SalesData[CustomerID]),FILTER(SalesData,CALCULATE(COUNTROWS(SalesData),ALLEXCEPT(SalesData,SalesData[CustomerID]))>1))
+		formatString: 0
+		lineageTag: 24ec3cc1-737c-43c8-b8cf-8e26d4142619
+
+	measure 'Returning Customer%' =
+			
+			DIVIDE([Repeat Customer],[Total Customers])
+		lineageTag: a4206411-b0e5-4473-b079-0553eed82385
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		lineageTag: 491cd613-e6c8-4b5c-8fa0-dbc1ba6637e2
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_All Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

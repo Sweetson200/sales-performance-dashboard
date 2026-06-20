@@ -1,0 +1,25 @@
+table CustomerName
+	lineageTag: 5d4f00d8-85b3-464f-93c3-0be4ca0247bd
+
+	column Column1
+		dataType: string
+		lineageTag: 6b885e26-f86d-4bb7-b12f-36f808679923
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerName = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCnIM81SK1YlWCghydQ3xgLCDPRx9XcEsb6B0pCOY6eXoB5EMcfXxiYTqcfQFMzxcfSGKgh39vEIhco5BIR5AwVgA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

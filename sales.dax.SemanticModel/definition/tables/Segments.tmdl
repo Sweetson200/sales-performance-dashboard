@@ -1,0 +1,35 @@
+table Segments
+	lineageTag: 62480bbf-55e0-49cf-a4e3-85951582842a
+
+	column SegmentID
+		dataType: int64
+		formatString: 0
+		lineageTag: f6efd068-fcd6-42b9-bf99-6a6f1bf4f580
+		summarizeBy: none
+		sourceColumn: SegmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SegmentName
+		dataType: string
+		lineageTag: d30c1c30-a5d0-495d-8afa-de8e1e8bb122
+		summarizeBy: none
+		sourceColumn: SegmentName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Segments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sweet\OneDrive\Desktop\Sales Project\Raw Data\PowerBI_Sales_Practice_Data.xlsx"), null, true),
+				    Segments_Sheet = Source{[Item="Segments",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Segments_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SegmentID", Int64.Type}, {"SegmentName", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

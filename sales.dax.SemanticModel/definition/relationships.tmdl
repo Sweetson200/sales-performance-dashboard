@@ -1,0 +1,20 @@
+relationship AutoDetected_50429239-45f9-471f-9e1b-4bddc35c66a2
+	fromColumn: SalesData.ProductID
+	toColumn: Products.ProductID
+
+relationship AutoDetected_39588ef1-65da-4733-abb8-4ee46ee1cf36
+	fromColumn: SalesData.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship AutoDetected_4bd5d011-7d69-4396-9323-3fbd3dae69ce
+	fromColumn: Customers.SegmentID
+	toColumn: Segments.SegmentID
+
+relationship AutoDetected_1e0a530c-91fa-452a-9e99-ebbdb2e26720
+	fromColumn: SalesData.ExecutiveID
+	toColumn: SalesExecutives.ExecutiveID
+
+relationship AutoDetected_766b8225-afe2-4659-97cb-49916be0094c
+	fromColumn: SalesExecutives.TeamID
+	toColumn: Teams.TeamID
+

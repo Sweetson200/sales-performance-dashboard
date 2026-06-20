@@ -1,0 +1,108 @@
+table SalesData
+	lineageTag: 56ed83a3-d4ce-48bf-8b40-db6ffec1433e
+
+	measure 'Profit 1' =
+			
+			SUM(SalesData[SalesAmount]) -
+			SUMX(
+			    SalesData,
+			    SalesData[Quantity] * SalesData[CostPrice]
+			)
+		formatString: 0
+		lineageTag: 66d9e681-d4a2-4351-bf56-e2cf7b7b4335
+
+	measure CustomerName
+		lineageTag: bd7a7f1d-f994-4e52-b05b-8b991221d495
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d3becf8-6582-43a0-b789-e146e8b514e2
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 65513903-91bd-438b-bd47-d11a8a9bf5dd
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d100a08-d543-4a79-8a63-5618176dc1b4
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: b8d3fd3b-c0b5-4348-bfd3-78ab822a13c7
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExecutiveID
+		dataType: int64
+		formatString: 0
+		lineageTag: de01816e-0d34-400e-8586-c1a1644963fa
+		summarizeBy: none
+		sourceColumn: ExecutiveID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: b02c8b68-e7e9-4863-ad66-fb6ddf02c514
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesAmount = 45
+		formatString: 0
+		lineageTag: 08abb363-c43a-42ed-bb84-bac5d73a6683
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostPrice = 100*2
+		formatString: 0
+		lineageTag: 7f660c57-df06-44d4-90b7-54af831a4bca
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit = SalesData[Quantity]*SalesData[CostPrice]
+		formatString: 0
+		lineageTag: 8c579322-8eee-47ab-aa01-bce32968fb15
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesData = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sweet\OneDrive\Desktop\Sales Project\Raw Data\PowerBI_Sales_Practice_Data.xlsx"), null, true),
+				    SalesData_Sheet = Source{[Item="SalesData",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(SalesData_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderID", Int64.Type}, {"OrderDate", type date}, {"CustomerID", Int64.Type}, {"ProductID", Int64.Type}, {"ExecutiveID", Int64.Type}, {"Quantity", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

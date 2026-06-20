@@ -1,0 +1,81 @@
+table calender
+	lineageTag: 686706ab-b07f-4666-aa08-3405aa6eeb7f
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 22369666-9b43-4dfe-9785-32e6bcfe8ef3
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a29acb9-3c1c-4df9-8cfc-190531592b93
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 03863f96-7e4d-4e86-8577-887bf94943b8
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 666bc3aa-a85b-4e94-aa2f-05f2cd4c249d
+		summarizeBy: none
+		sourceColumn: Start of Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 37878b11-95d1-436f-8ea5-ce9eb2877c9a
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: d180ac9c-258f-4861-a3ef-0d9f3e13820f
+		summarizeBy: sum
+		sourceColumn: Week of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calender = m
+		mode: import
+		source =
+				let
+				    mindate = List.Min(SalesData[OrderDate]),
+				    maxdate = Date.From(DateTime.LocalNow()),
+				    datelist = {Number.From(mindate)..Number.From(maxdate)},
+				    calender = Table.FromList(datelist,Splitter.SplitByNothing(),{"Date"}),
+				    #"Changed Type" = Table.TransformColumnTypes(calender,{{"Date", type date}}),
+				    #"Inserted Year" = Table.AddColumn(#"Changed Type", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Inserted Month" = Table.AddColumn(#"Inserted Year", "Month", each Date.Month([Date]), Int64.Type),
+				    #"Inserted Start of Month" = Table.AddColumn(#"Inserted Month", "Start of Month", each Date.StartOfMonth([Date]), type date),
+				    #"Inserted Day Name" = Table.AddColumn(#"Inserted Start of Month", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Inserted Week of Year" = Table.AddColumn(#"Inserted Day Name", "Week of Year", each Date.WeekOfYear([Date]), Int64.Type)
+				in
+				    #"Inserted Week of Year"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

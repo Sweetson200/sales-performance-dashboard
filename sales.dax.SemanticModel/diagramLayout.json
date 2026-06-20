@@ -1,0 +1,151 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1004,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.18913144154442,
+            "y": 92.788645197158417
+          },
+          "nodeIndex": "Customers",
+          "nodeLineageTag": "4aa37554-f6ca-4f61-9ab5-5d557c8e2d81",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 978.58238685035349,
+            "y": 560.144316387436
+          },
+          "nodeIndex": "Products",
+          "nodeLineageTag": "c3db30e8-12fa-4595-9770-e922e077c592",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 905.03133759511309,
+            "y": 282.01948096608589
+          },
+          "nodeIndex": "SalesData",
+          "nodeLineageTag": "56ed83a3-d4ce-48bf-8b40-db6ffec1433e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1221.0652089314049,
+            "y": 353.57671366376303
+          },
+          "nodeIndex": "SalesExecutives",
+          "nodeLineageTag": "085d6b41-49e4-465b-843b-cb0a369cc0bf",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Segments",
+          "nodeLineageTag": "62480bbf-55e0-49cf-a4e3-85951582842a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.89419605232911,
+            "y": 122.86853607149612
+          },
+          "nodeIndex": "Teams",
+          "nodeLineageTag": "ed70cc14-d773-4c78-93af-c37d15c4bcb1",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1455.0652089314049,
+            "y": 281.072158193718
+          },
+          "nodeIndex": "calender",
+          "nodeLineageTag": "686706ab-b07f-4666-aa08-3405aa6eeb7f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1689.0652089314049,
+            "y": 341.072158193718
+          },
+          "nodeIndex": "_All Measures",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1923.0652089314049,
+            "y": 341.072158193718
+          },
+          "nodeIndex": "CustomerName",
+          "nodeLineageTag": "5d4f00d8-85b3-464f-93c3-0be4ca0247bd",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2207.0652089314049,
+            "y": 341.072158193718
+          },
+          "nodeIndex": "Table",
+          "nodeLineageTag": "fca55f52-7271-4ae8-b7a0-0fd170a64b5c",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

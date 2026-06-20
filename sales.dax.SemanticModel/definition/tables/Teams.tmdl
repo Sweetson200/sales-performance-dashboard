@@ -1,0 +1,35 @@
+table Teams
+	lineageTag: ed70cc14-d773-4c78-93af-c37d15c4bcb1
+
+	column TeamID
+		dataType: int64
+		formatString: 0
+		lineageTag: cfef8baa-e9fd-46e6-8ab0-415c291f7c24
+		summarizeBy: none
+		sourceColumn: TeamID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TeamName
+		dataType: string
+		lineageTag: 3ce877ca-46fa-458b-8073-282c655962b7
+		summarizeBy: none
+		sourceColumn: TeamName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Teams = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sweet\OneDrive\Desktop\Sales Project\Raw Data\PowerBI_Sales_Practice_Data.xlsx"), null, true),
+				    Teams_Sheet = Source{[Item="Teams",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Teams_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"TeamID", Int64.Type}, {"TeamName", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

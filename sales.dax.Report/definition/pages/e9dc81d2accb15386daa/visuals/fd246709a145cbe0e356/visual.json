@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "fd246709a145cbe0e356",
+  "position": {
+    "x": 483.02048610529494,
+    "y": 155.06055377812024,
+    "z": 5000,
+    "height": 69.9830817936649,
+    "width": 208.57702809092279,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_All Measures"
+                    }
+                  },
+                  "Property": "Returning Customer%"
+                }
+              },
+              "queryRef": "_All Measures.Returning Customer%",
+              "nativeQueryRef": "Returning Customer%"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
